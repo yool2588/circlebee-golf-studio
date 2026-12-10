@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://yool2588.github.io/circlebee-golf-studio/sitemap.xml
