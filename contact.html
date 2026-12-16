@@ -67,8 +67,8 @@
           "closes": "20:00"
         }
       ],
-      "sameAs": ["https://naver.me/54LpieNt", "https://m.place.naver.com/place/1456263561/home"],
-      "hasMap": "https://naver.me/54LpieNt"
+      "sameAs": ["https://naver.me/54LpieNt", "https://www.instagram.com/yool2588/"],
+      "hasMap": "https://m.place.naver.com/place/1456263561/location"
     },
     {
       "@type": "ContactPage",
@@ -109,7 +109,7 @@
     </nav>
 
     <div class="header-actions">
-      <a class="header-phone" href="tel:0327102477">
+      <a class="header-phone" href="tel:032-710-2477">
         <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h3l1.5 3.8-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.2" stroke-linejoin="round"/></svg>
         032-710-2477
       </a>
@@ -125,7 +125,7 @@
   <a class="drawer__link" href="lesson.html">1:1 레슨 <span>Lesson</span></a>
   <a class="drawer__link" href="contact.html">예약·오시는 길 <span>Contact</span></a>
   <div class="drawer__foot">
-    <a class="btn btn--copper btn--sm" href="tel:0327102477">전화 예약</a>
+    <a class="btn btn--copper btn--sm" href="tel:032-710-2477">전화 예약</a>
     <a class="btn btn--line btn--sm" href="https://naver.me/54LpieNt" target="_blank">네이버 예약</a>
   </div>
 </div>
@@ -149,7 +149,7 @@
       </p>
       <div class="page-hero__actions">
         <a class="btn btn--copper" href="https://naver.me/54LpieNt" target="_blank">네이버 예약하기</a>
-        <a class="btn btn--line" href="tel:0327102477">032-710-2477</a>
+        <a class="btn btn--line" href="tel:032-710-2477">032-710-2477</a>
       </div>
     </div>
   </section>
@@ -160,7 +160,7 @@
       <dl class="info-strip">
         <div class="info-strip__item">
           <dt>Hours</dt>
-          <dd>10:00 – 20:00<br>연중무휴 · 예약제 운영</dd>
+          <dd>10:00 – 20:00<br>연중무휴 · 예약제 운영<br><span class="muted">야간 대관 18:00 – 09:00</span></dd>
         </div>
         <div class="info-strip__item">
           <dt>Address</dt>
@@ -172,7 +172,7 @@
         </div>
         <div class="info-strip__item">
           <dt>Call</dt>
-          <dd><a href="tel:0327102477">032-710-2477</a><br>네이버 예약 가능</dd>
+          <dd><a href="tel:032-710-2477">032-710-2477</a><br>네이버 예약 가능</dd>
         </div>
       </dl>
     </div>
@@ -185,14 +185,17 @@
         <p class="eyebrow">Inquiry</p>
         <h2>예약 · 상담 문의</h2>
         <p class="lead">
-          네이버 예약이 가장 빠릅니다. 아래 폼은 상담 내용을 한눈에 정리해
-          전화·문자로 그대로 전달하실 수 있게 도와드립니다.
+          네이버 예약이 가장 빠릅니다. 아래 폼으로 문의를 남겨주시면 확인 후 남겨주신 연락처로 연락드립니다.
         </p>
       </div>
 
       <div class="form-wrap">
         <div class="reveal">
           <form class="form" data-inquiry-form novalidate>
+            <input type="hidden" name="_subject" value="써클비 홈페이지 예약·상담 문의">
+            <input type="hidden" name="_template" value="table">
+            <input type="hidden" name="_captcha" value="false">
+            <input class="honeypot" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
             <div class="field-row">
               <div class="field">
                 <label for="name">성함<span class="req">*</span></label>
@@ -215,7 +218,7 @@
                   <option value="repair">클럽 수리 · 라이·로프트 조정</option>
                   <option value="grip">그립 교체</option>
                   <option value="lesson">1:1 프라이빗 레슨</option>
-                  <option value="rental">스튜디오 대관</option>
+                  <option value="rental">스튜디오 대관 (18:00–09:00)</option>
                   <option value="etc">기타 문의</option>
                 </select>
               </div>
@@ -239,23 +242,27 @@
               </label>
             </div>
 
+            <p class="form__error" data-form-error role="alert" hidden>
+              전송이 완료되지 않았습니다. 잠시 후 다시 시도하시거나 전화(032-710-2477)로 문의해 주세요.
+            </p>
+
             <div class="form__foot">
-              <button class="btn btn--ink" type="submit">
-                문의 내용 정리하기
+              <button class="btn btn--ink" type="submit" data-submit>
+                문의 보내기
                 <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12h13M12.5 5.5 19 12l-6.5 6.5" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </button>
-              <p class="note">정리된 내용을 전화로 말씀하시거나 복사해서 보내주시면 바로 예약으로 이어드립니다.</p>
+              <p class="note">보내주신 내용은 확인 후 남겨주신 연락처로 연락드립니다. 급하시면 전화가 가장 빠릅니다.</p>
             </div>
           </form>
 
-          <div class="form-result" data-inquiry-result aria-live="polite">
-            <h3>문의 내용이 정리되었습니다</h3>
-            <p>
-              아래 내용을 확인해 주세요. 전화로 바로 말씀하시거나 내용을 복사해 전달하시면 가장 빠르게 예약이 확정됩니다.
+          <div class="form-result" data-inquiry-result aria-live="polite" data-state="success">
+            <h3 data-result-title>문의가 접수되었습니다</h3>
+            <p data-result-text>
+              확인 후 남겨주신 연락처로 연락드리겠습니다. 급하시면 전화가 가장 빠릅니다.
             </p>
             <dl class="summary" data-inquiry-summary></dl>
             <div class="result-actions">
-              <a class="btn btn--copper btn--sm" href="tel:0327102477">전화로 문의하기</a>
+              <a class="btn btn--copper btn--sm" href="tel:032-710-2477">전화로 문의하기</a>
               <button class="btn btn--ink btn--sm" type="button" data-copy>내용 복사</button>
               <a class="btn btn--line-ink btn--sm" href="https://naver.me/54LpieNt" target="_blank">네이버 예약</a>
             </div>
@@ -275,11 +282,17 @@
             <h3>전화 예약</h3>
             <p>급하시거나 상담이 필요하시면 전화가 가장 빠릅니다.</p>
             <dl class="aside-list">
-              <div><dt>전화</dt><dd><a href="tel:0327102477">032-710-2477</a></dd></div>
-              <div><dt>운영 시간</dt><dd>10:00 – 20:00</dd></div>
-              <div><dt>휴무</dt><dd>연중무휴</dd></div>
+              <div><dt>전화</dt><dd><a href="tel:032-710-2477">032-710-2477</a></dd></div>
+              <div><dt>정규 영업</dt><dd>10:00 – 20:00 (연중무휴)</dd></div>
+              <div><dt>야간 대관</dt><dd>18:00 – 09:00</dd></div>
               <div><dt>운영 방식</dt><dd>예약제</dd></div>
+              <div><dt>변경 · 취소</dt><dd>방문 전 전화/네이버 플레이스로 사전 안내</dd></div>
             </dl>
+          </div>
+          <div class="aside-card">
+            <h3>인스타그램</h3>
+            <p>인스타그램에서도 써클비를 만나보세요.</p>
+            <a class="btn btn--line btn--block" href="https://www.instagram.com/yool2588/" target="_blank">@yool2588 인스타그램 열기</a>
           </div>
         </aside>
       </div>
@@ -327,14 +340,14 @@
             </div>
             <div>
               <dt>전화</dt>
-              <dd><a href="tel:0327102477">032-710-2477</a></dd>
+              <dd><a href="tel:032-710-2477">032-710-2477</a></dd>
             </div>
           </dl>
 
           <div class="visit-actions">
-            <a class="btn btn--ink btn--sm" href="https://naver.me/54LpieNt" target="_blank">네이버 지도로 보기</a>
+            <a class="btn btn--ink btn--sm" href="https://m.place.naver.com/place/1456263561/location" target="_blank">네이버 지도·길찾기</a>
             <a class="btn btn--line-ink btn--sm" href="https://map.kakao.com/link/map/%EC%8D%A8%ED%81%B4%EB%B9%84%20%EA%B3%A8%ED%94%84%20%EC%8A%A4%ED%8A%9C%EB%94%94%EC%98%A4,37.3821991,126.6415351" target="_blank">카카오맵</a>
-            <a class="btn btn--line-ink btn--sm" href="tel:0327102477">전화하기</a>
+            <a class="btn btn--line-ink btn--sm" href="tel:032-710-2477">전화하기</a>
           </div>
 
           <ul class="facilities" aria-label="편의 시설">
@@ -404,7 +417,7 @@
         <h4>Visit</h4>
         <ul>
           <li>인천 연수구 하모니로178번길 6, 208호<br>(벤츠 송도전시장 2층)</li>
-          <li><a href="tel:0327102477">032-710-2477</a></li>
+          <li><a href="tel:032-710-2477">032-710-2477</a></li>
           <li>10:00 – 20:00 · 연중무휴<br><span class="muted">예약제 운영</span></li>
         </ul>
       </div>
@@ -412,12 +425,16 @@
 
     <div class="footer-bottom">
       <p>© <span data-year>2026</span> CIRCLE BEE GOLF STUDIO. All rights reserved.</p>
-      <p><a href="https://naver.me/54LpieNt" target="_blank">네이버 플레이스</a></p>
+      <p>
+        <a href="https://www.instagram.com/yool2588/" target="_blank">인스타그램 @yool2588</a>
+        <span class="muted" aria-hidden="true"> · </span>
+        <a href="https://naver.me/54LpieNt" target="_blank">네이버 플레이스</a>
+      </p>
     </div>
   </div>
 </footer>
 
-<a class="floating-call" href="tel:0327102477">
+<a class="floating-call" href="tel:032-710-2477">
   <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M6.6 3.5h3l1.5 3.8-2 1.4a12 12 0 0 0 6.2 6.2l1.4-2 3.8 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2Z" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/></svg>
   <span class="sr-only">전화 예약</span>
 </a>

@@ -7,7 +7,11 @@
   var PHONE = "032-710-2477";
   var PHONE_TEL = "0327102477";
   var NAVER_RESERVE = "https://naver.me/54LpieNt";
-  var PLACE_URL = "https://m.place.naver.com/place/1456263561/home";
+  var PLACE_URL = "https://m.place.naver.com/place/1456263561/location";
+  // FormSubmit(https://formsubmit.co) 로 실제 발송합니다.
+  // 주소는 수신처 yool2588@gmail.com 의 해시 주소라 페이지 소스에 메일 주소가 드러나지 않습니다.
+  // 수신처를 바꿀 때는 formsubmit.co 에서 새 주소로 폼을 만들고 이 줄만 교체하면 됩니다.
+  var FORM_ENDPOINT = "https://formsubmit.co/ajax/7dba6844db0f6cfcdfc81b2a7d47dcd2";
 
   /* ---------- header state ---------- */
   var header = document.querySelector(".site-header");
@@ -237,15 +241,8 @@
       return rows;
     };
 
-    form.addEventListener("submit", function (e) {
-      e.preventDefault();
-      if (!validate()) {
-        var firstError = form.querySelector(".has-error input, .has-error select, .has-error textarea");
-        if (firstError) firstError.focus();
-        return;
-      }
-
-      var rows = buildSummary();
+    // renders the summary list and returns the plain-text version
+    var renderSummary = function (rows) {
       if (summaryList) {
         summaryList.innerHTML = "";
         rows.forEach(function (row) {
@@ -259,24 +256,104 @@
           summaryList.appendChild(div);
         });
       }
-
-      var text = rows
+      return rows
         .map(function (r) {
           return r[0] + ": " + r[1];
         })
         .join("\n");
+    };
 
-      var copyBtn = result.querySelector("[data-copy]");
-      if (copyBtn) copyBtn.setAttribute("data-copy-text", text);
+    var submitBtn = form.querySelector("[data-submit]");
+    var errorBox = form.querySelector("[data-form-error]");
+    var resultTitle = result ? result.querySelector("[data-result-title]") : null;
+    var resultText = result ? result.querySelector("[data-result-text]") : null;
+    var submitLabel = submitBtn ? submitBtn.innerHTML : "";
 
+    var setSending = function (on) {
+      if (!submitBtn) return;
+      submitBtn.disabled = !!on;
+      if (on) submitBtn.textContent = "보내는 중…";
+      else submitBtn.innerHTML = submitLabel;
+    };
+
+    var showSuccess = function () {
+      if (!result) return;
+      if (resultTitle) resultTitle.textContent = "문의가 접수되었습니다";
+      if (resultText)
+        resultText.textContent =
+          "확인 후 남겨주신 연락처로 연락드리겠습니다. 급하시면 전화가 가장 빠릅니다.";
       form.hidden = true;
       result.classList.add("is-visible");
       result.scrollIntoView({ behavior: "smooth", block: "center" });
-      var heading = result.querySelector("h3");
-      if (heading) {
-        heading.setAttribute("tabindex", "-1");
-        heading.focus({ preventScroll: true });
+      if (resultTitle) {
+        resultTitle.setAttribute("tabindex", "-1");
+        resultTitle.focus({ preventScroll: true });
       }
+    };
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+      if (errorBox) errorBox.hidden = true;
+      if (!validate()) {
+        var firstError = form.querySelector(".has-error input, .has-error select, .has-error textarea");
+        if (firstError) firstError.focus();
+        return;
+      }
+
+      var rows = buildSummary();
+      var text = renderSummary(rows);
+
+      var copyBtnRef = result ? result.querySelector("[data-copy]") : null;
+      if (copyBtnRef) copyBtnRef.setAttribute("data-copy-text", text);
+
+      var payload = {
+        "성함": rows[0][1],
+        "연락처": rows[1][1],
+        "희망 서비스": rows[2][1],
+        "희망 방문일": rows[3][1],
+        "문의 내용": rows[4][1],
+        "_subject": "써클비 홈페이지 예약·상담 문의",
+        "_template": "table",
+        "_captcha": "false"
+      };
+
+      setSending(true);
+
+      var controller = typeof AbortController !== "undefined" ? new AbortController() : null;
+      var timer = setTimeout(function () {
+        if (controller) controller.abort();
+      }, 20000);
+
+      var settle = function (ok) {
+        clearTimeout(timer);
+        setSending(false);
+        if (ok) {
+          showSuccess();
+        } else if (errorBox) {
+          errorBox.hidden = false;
+          errorBox.scrollIntoView({ behavior: "smooth", block: "center" });
+        }
+      };
+
+      fetch(FORM_ENDPOINT, {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(payload),
+        signal: controller ? controller.signal : undefined
+      })
+        .then(function (res) {
+          return res
+            .json()
+            .catch(function () {
+              return {};
+            })
+            .then(function (data) {
+              settle(res.ok && (data.success === true || data.success === "true"));
+            });
+        })
+        .catch(function () {
+          settle(false);
+        });
     });
 
     // copy
